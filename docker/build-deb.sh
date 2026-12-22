@@ -40,6 +40,10 @@ if [ "${TEST}" -eq 1 ]; then
         cmake -S docker/consumer -B /tmp/consumer/build -DDUPLICATE_FIND_PACKAGE=ON
         cmake --build /tmp/consumer/build
         /tmp/consumer/build/consumer
+        # A package built with this version must not accept the library of another month (debian/rules)
+        mkdir -p /tmp/package/debian && cd /tmp/package
+        printf 'Source: test\n\nPackage: test\nArchitecture: any\n' > debian/control
+        dpkg-shlibdeps -O /tmp/consumer/build/consumer | grep 'libmarinholab-solver-osqp (<< '
         cp \"\${DEB}\" /deb-out/
     "
 else

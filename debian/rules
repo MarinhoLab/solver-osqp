@@ -9,6 +9,16 @@ export CXXFLAGS := $(shell dpkg-buildflags --get CXXFLAGS) -fno-lto
 export CPPFLAGS := $(shell dpkg-buildflags --get CPPFLAGS)
 export LDFLAGS  := $(shell dpkg-buildflags --get LDFLAGS) -fno-lto
 
+# The library is called libmarinholab_solver_osqp.so.YY.MM, but its package
+# always has the same name. So the first version of a month takes away the file
+# that the packages from earlier months need. Packages built with this version need
+# one of the same month, so that apt upgrades them together, or not at all.
+VERSION    := $(shell dpkg-parsechangelog --show-field Version)
+YEAR       := $(word 1,$(subst ., ,$(VERSION)))
+MONTH      := $(word 2,$(subst ., ,$(VERSION)))
+# 26.13~ after 26.12: higher than all versions of December, lower than 27.01.
+NEXT_MONTH := $(YEAR).$(shell expr $(MONTH) + 1)~
+
 %:
 	dh $@ --buildsystem=cmake
 
@@ -18,3 +28,6 @@ override_dh_auto_configure:
 		-DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG" \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DBUILD_EXAMPLES=OFF
+
+override_dh_makeshlibs:
+	dh_makeshlibs -V "libmarinholab-solver-osqp (>= $(VERSION)), libmarinholab-solver-osqp (<< $(NEXT_MONTH))"
