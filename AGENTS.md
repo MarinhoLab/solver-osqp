@@ -163,8 +163,9 @@ Configuration lives in `pyrightconfig.json` (`pythonVersion` 3.9,
 ## CI
 
 `.github/workflows/python-publish.yml` builds the wheel on `ubuntu-latest` and
-`ubuntu-24.04-arm` for Python 3.12 and 3.13 and publishes to PyPI. Local
-builds here mirror that (aarch64, Python 3.13).
+`ubuntu-24.04-arm` for Python 3.12 and 3.13. It installs each wheel into an
+empty environment and runs the tests on it. A push to `main` then publishes the
+wheels to PyPI. Local builds here mirror that (aarch64, Python 3.13).
 
 ## Debian build (libmarinholab-solver-osqp)
 
@@ -206,11 +207,11 @@ catches a config file that is not re-entrant.
 
 ## Version
 
-The Python wheel version is dynamic (`dynamic = ["version"]` in `pyproject.toml`)
-via `setuptools-git-versioning`, computed from the git tag/commit. `setup.py`
-computes a date+commit-derived fallback when the git tag isn't available, which
-is why locally-built wheels may show a different distribution version — this
-is pre-existing and unrelated to code changes.
+The version of the Python wheel is computed from git by
+`setuptools-git-versioning`: the last tag plus the number of commits since then
+(`{tag}.{ccount}` in `pyproject.toml`), for example `26.12.0.3`. The month is
+that of the last tag, so add a tag `YY.MM.0` when a new month starts. A copy
+without git builds as `0.0.1`.
 
 The C++/Debian version is a rolling `YY.MM.NN` computed at configure time by
 `cmake/GetVersion.cmake` (from `tools/version.sh`; it falls back to a

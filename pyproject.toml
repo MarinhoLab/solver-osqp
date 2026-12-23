@@ -18,6 +18,7 @@ maintainers = [
 ]
 dynamic = ["version"]
 dependencies=[
+    "numpy",
 ]
 description = "OSQP wrapper for Python with binaries."
 readme = "README.md"
