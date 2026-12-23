@@ -40,14 +40,14 @@ pyrightconfig.json       Pyright configuration (python 3.9, mode basic)
 ## Build & install
 
 Requires: a C++23 compiler (e.g. `g++`), CMake, Ninja, `eigen3` (dev headers),
-and Python >= 3.9 with `numpy` + `setuptools`/`wheel`. On Ubuntu:
+and Python >= 3.9 with `numpy`. On Ubuntu:
 `sudo apt-get install cmake libeigen3-dev`.
 
 ```console
 git submodule update --init --recursive   # if cloning without submodules
 pip install -e .                          # editable install (builds _core in build_ext)
 # or produce a wheel:
-python setup.py bdist_wheel
+pip wheel . --no-deps -w dist
 pip install dist/marinholab_solvers_osqp-*.whl
 ```
 

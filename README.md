@@ -78,10 +78,10 @@ s.t.    A x <= b
 Internally the inequality and equality rows are stacked into OSQP's single
 `l <= A x <= u` form. Once a problem has been solved once, subsequent solves on
 the same `Solver` instance reuse the OSQP solver and update its data in place
-by default (`Configuration.use_hotstart = True`), which is the main performance
+by default (the option `use_hotstart`), which is the main performance
 benefit for repeated, related QPs. OSQP additionally warm-starts from the
-previous iterate between `osqp_solve()` calls
-(`Configuration.warm_starting = 1`).
+previous iterate between `osqp_solve()` calls (the option `warm_starting`, on
+by default).
 
 ## Quickstart
 
@@ -187,7 +187,7 @@ built only when `BUILD_EXAMPLES=ON` so it does not affect `pip install .`:
 ```console
 cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_EXAMPLES=ON
 cmake --build build --target example_osqp
-./build/example/example_osqp   # prints x ≈ [0.2, 1.0] and the residuals
+./build/example_osqp   # prints x ≈ [0.2, 1.0] and the residuals
 ```
 
 ## Type checking (Pyright)
@@ -246,19 +246,19 @@ option.
 |---|---|---|---|
 | `device` | `0` | `int` | Device identifier; currently used for CUDA devices. |
 | `linsys_solver` | `OSQP_DIRECT_SOLVER` | `LinsysSolverType` | Linear system solver to use. |
-| `allocate_solution` | `1` | `int` | Whether the solution is allocated during `osqp_setup()`. |
-| `verbose` | `0` | `int` | Whether solver progress is written out (quiet by default). |
+| `allocate_solution` | `True` | `bool` | Whether the solution is allocated during `osqp_setup()`. This wrapper needs `True`. |
+| `verbose` | `False` | `bool` | Whether solver progress is written out (quiet by default). |
 | `profiler_level` | `0` | `int` | Level of detail for profiler annotations. |
-| `warm_starting` | `1` | `int` | Warm-start from the previous solution between consecutive solves. |
+| `warm_starting` | `True` | `bool` | Warm-start from the previous solution between consecutive solves. |
 | `scaling` | `10` | `int` | Heuristic data-scaling iterations; `0` disables scaling. |
-| `polishing` | `0` | `int` | Whether the ADMM solution is polished to improve accuracy. |
+| `polishing` | `False` | `bool` | Whether the ADMM solution is polished to improve accuracy. |
 
 ### OSQP options (ADMM parameters)
 
 | Option | Default | Type | Description |
 |---|---|---|---|
 | `rho` | `0.1` | `float` | ADMM penalty parameter (scalar). |
-| `rho_is_vec` | `1` | `int` | Whether `rho` is a scalar or a vector. |
+| `rho_is_vec` | `True` | `bool` | Whether `rho` is a scalar or a vector. |
 | `sigma` | `1e-06` | `float` | ADMM regularization parameter (improves conditioning). |
 | `alpha` | `1.6` | `float` | ADMM relaxation parameter. |
 
@@ -289,9 +289,9 @@ option.
 | `eps_rel` | `1e-3` | `float` | Relative solution tolerance. |
 | `eps_prim_inf` | `1e-4` | `float` | Primal infeasibility detection tolerance. |
 | `eps_dual_inf` | `1e-4` | `float` | Dual infeasibility detection tolerance. |
-| `scaled_termination` | `0` | `int` | Whether the scaled termination criteria are used. |
+| `scaled_termination` | `False` | `bool` | Whether the scaled termination criteria are used. |
 | `check_termination` | `25` | `int` | Interval at which termination is checked; `0` disables the periodic check. |
-| `check_dualgap` | `1` | `int` | Whether the duality-gap termination criteria are used. |
+| `check_dualgap` | `True` | `bool` | Whether the duality-gap termination criteria are used. |
 | `time_limit` | `1e10` | `float` | Maximum solve time, in seconds. |
 
 ### OSQP options (polishing)

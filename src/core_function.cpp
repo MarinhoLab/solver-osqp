@@ -331,6 +331,8 @@ inline OSQPSettings settings_from(const Configuration& configuration)
             settings.linsys_solver = parse_enum("linsys_solver", std::get<std::string>(configuration.get("linsys_solver")), linsys_solver_types());
         if(has_set("allocate_solution"))
             settings.allocate_solution = static_cast<OSQPInt>(boolean_from(configuration, "allocate_solution"));
+        if(!settings.allocate_solution)
+            throw std::invalid_argument("The option 'allocate_solution' has to be true, because the solver returns the solution.");
         if(has_set("verbose"))
             settings.verbose = static_cast<OSQPInt>(boolean_from(configuration, "verbose"));
         if(has_set("profiler_level"))
@@ -715,12 +717,12 @@ Eigen::VectorXd Solver::solve_quadratic_program(const Eigen::MatrixXd& H, const 
         //problem dimensions change, or whenever hotstarting is disabled in the configuration.
         impl.cleanup();
 
+        //Overwrite OSQP's defaults with the user's configuration. This throws if the configuration is wrong.
+        const OSQPSettings user_settings = detail::settings_from(impl.configuration_);
         OSQPSettings* settings = OSQPSettings_new();
         if(settings == nullptr)
             throw std::runtime_error("Solver::solve_quadratic_program(): unable to allocate OSQPSettings.");
 
-        //Overwrite OSQP's defaults with the user's configuration.
-        const OSQPSettings user_settings = detail::settings_from(impl.configuration_);
         *settings = user_settings;
 
         OSQPCscMatrix* P = OSQPCscMatrix_new(PROBLEM_SIZE, PROBLEM_SIZE, static_cast<OSQPInt>(P_csc.x.size()), P_csc.x.data(), P_csc.i.data(), P_csc.p.data());

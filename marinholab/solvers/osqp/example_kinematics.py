@@ -1,6 +1,6 @@
 """
 Copyright (C) 2025 Murilo Marques Marinho (www.murilomarinho.info)
-LGPLv3 License
+LGPLv2.1 License
 
 This is an optional example that shows how `marinholab-solvers-osqp` can be
 used, in its hierarchical (a.k.a. task-priority) mode, to control a

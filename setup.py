@@ -137,7 +137,6 @@ class CMakeBuild(build_ext):
 
 
 setup(
-    license="MIT",
     packages=[
         "marinholab.solvers.osqp",
     ],

@@ -1,6 +1,6 @@
 [build-system]
 requires = [
-    "setuptools>=42",
+    "setuptools>=77",  # For the license expression
     "wheel",
     "ninja",
     "cmake>=3.18",
@@ -22,6 +22,7 @@ dependencies=[
 ]
 description = "OSQP wrapper for Python with binaries."
 readme = "README.md"
+license = "LGPL-2.1-or-later"
 requires-python = ">= 3.9"
 
 # https://pypi.org/project/setuptools-git-versioning/

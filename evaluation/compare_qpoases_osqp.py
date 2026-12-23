@@ -1,6 +1,6 @@
 """
 Copyright (C) 2025 Murilo Marques Marinho (www.murilomarinho.info)
-LGPLv3 License
+LGPLv2.1 License
 
 Basic evaluation script that solves a handful of quadratic programs with both
 the qpOASES-based solver (solver-qpoases) and the OSQP-based solver

@@ -1,6 +1,6 @@
 """
 Copyright (C) 2025 Murilo Marques Marinho (www.murilomarinho.info)
-LGPLv3 License
+LGPLv2.1 License
 """
 import numpy as np
 from marinholab.solvers import osqp

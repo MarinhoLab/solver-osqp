@@ -10,7 +10,7 @@
  *
  *     cmake -B build -GNinja -DBUILD_EXAMPLES=ON
  *     cmake --build build
- *     ./build/example/example_osqp
+ *     ./build/example_osqp
  */
 #include <iostream>
 

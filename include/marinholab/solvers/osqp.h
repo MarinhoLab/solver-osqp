@@ -3,6 +3,7 @@
 #include <map>
 #include <memory>
 #include <string>
+#include <type_traits>
 #include <variant>
 #include <vector>
 
@@ -88,6 +89,18 @@ public:
      * @throws std::invalid_argument as `set(const std::string&, const OptionValue&)`.
      */
     void set(const std::string& key, const char* value);
+
+    /**
+     * @brief Sets the option `key` from an integer (a literal `0` would
+     *        otherwise be taken as a null `const char*`).
+     *
+     * @throws std::invalid_argument as `set(const std::string&, const OptionValue&)`.
+     */
+    template <typename T, std::enable_if_t<std::is_integral_v<T> && !std::is_same_v<T, bool>, int> = 0>
+    void set(const std::string& key, T value)
+    {
+        set(key, OptionValue(static_cast<long long>(value)));
+    }
 
     /**
      * @brief Returns the value of the option `key`.

@@ -189,6 +189,13 @@ def test_set_rejects_values_of_the_wrong_kind(key: str, value):
         assert not configuration.has(key)
 
 
+def test_solution_that_is_not_allocated_is_refused():
+    config = osqp.Configuration()
+    config.set("allocate_solution", False)
+    with pytest.raises(ValueError, match="allocate_solution"):
+        osqp.Solver(config).solve_quadratic_program(H2, F2, A_ONE_ROW, B_ONE_ROW, None, None)
+
+
 def test_string_and_number_give_the_same_solution():
     rng = np.random.default_rng(2)
     H, f, A, b = _random_problem(rng, 5, 8)

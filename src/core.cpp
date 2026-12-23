@@ -90,7 +90,7 @@ PYBIND11_MODULE(_core, m) {
         "\"OSQP_DIRECT_SOLVER\", \"OSQP_DIAGONAL_PRECONDITIONER\") or an enum\n"
         "member. `set()` also converts strings such as \"1e-9\" or \"false\".\n"
         "Unset options use OSQP's own defaults for a double-precision,\n"
-        "direct-solver build except `verbose`, which defaults to 0. See\n"
+        "direct-solver build except `verbose`, which defaults to False. See\n"
         "`keys()` and `defaults()` for the full list.");
 
     configuration.def(py::init<>());

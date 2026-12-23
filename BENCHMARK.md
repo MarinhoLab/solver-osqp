@@ -203,11 +203,11 @@ wrapper. A consumer can enable it in either build path:
 cmake -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DOSQP_OPT_FAST_MATH=ON
 
 # Python wheel
-CMAKE_ARGS="-DOSQP_OPT_FAST_MATH=ON" python setup.py bdist_wheel
+CMAKE_ARGS="-DOSQP_OPT_FAST_MATH=ON" pip wheel . --no-deps -w dist
 ```
 
 > Note on the Python build: `setup.py` reuses its `build/temp/` CMake cache
-> across `bdist_wheel` invocations, and CMake `option()` does not reset a
+> across builds, and CMake `option()` does not reset a
 > variable that is already in the cache. To flip the flag between two wheel
 > builds, delete `build/` (or the `build/temp/…/_core/` cache) first; otherwise
 > the first value wins.
