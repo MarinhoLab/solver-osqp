@@ -169,12 +169,13 @@ wheels to PyPI. Local builds here mirror that (aarch64, Python 3.13).
 
 ## Debian build (libmarinholab-solver-osqp)
 
-The `.deb` is **not** built by this repo's CI — it is built by the
-SmartArmStack `build_ros2.sh` (SmartArmStack/smart_arm_stack_ROS2), which
-clones `main` with submodules, runs `bash tools/bump-changelog.sh` and
+`.github/workflows/build.yml` builds and tests the `.deb`, on amd64 only, and
+does not publish it. The published `.deb` is built by the SmartArmStack
+`build_ros2.sh` (SmartArmStack/smart_arm_stack_ROS2), which clones `main` with
+submodules, runs `bash tools/bump-changelog.sh` and
 `dpkg-buildpackage -us -uc -b` on this `debian/` directory, then `dpkg -i`
-installs it. `build_ros2.sh`'s matrix is `ubuntu-24.04` (amd64) +
-`ubuntu-24.04-arm` (arm64); the `debian/` packaging is shared, so it must
+installs it. Its matrix is `ubuntu-24.04` (amd64) + `ubuntu-24.04-arm` (arm64);
+the `debian/` packaging is shared, so it must
 build on **both** architectures.
 
 ```console
