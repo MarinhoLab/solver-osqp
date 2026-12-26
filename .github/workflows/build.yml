@@ -31,3 +31,14 @@ jobs:
           cd docker
           docker compose up --exit-code-from solver_osqp
 
+  deb:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          fetch-depth: 0  # tools/version.sh counts all commits
+
+      - name: build the Debian package, install it and build a program with it
+        run: bash docker/build-deb.sh --test
