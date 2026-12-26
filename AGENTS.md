@@ -23,10 +23,10 @@ src/core_function.cpp    C++ implementation (wraps OSQP's OSQPSolver via pimpl);
 CMakeLists.txt           CMake build: `marinholab_osqp` lib (shared by default), `_core` pybind11 module (`-DBUILD_PYTHON=ON`), optional C++ example (`-DBUILD_EXAMPLES=ON`). The vendored OSQP is always built **static** (its linear-solver, qdldl, embedded via the `qdldl` submodule) and linked **PRIVATE** into `marinholab_osqp`; consumers only link `marinholab::solvers::osqp`.
 example/example.cpp      standalone C++ usage example (target: `example_osqp`)
 tests/test_solver.py     pytest tests for `Solver` + `Configuration` (see "Tests")
-cmake/GetVersion.cmake    rolling version (YY.MM.NN) computed at configure time
+cmake/GetVersion.cmake    rolling version (YY.MM.NNNN) computed at configure time
 cmake/marinholab_solver_osqp-config.cmake.in  CMake package config (find_package consumers)
 debian/                  Debian packaging for the C++ part (libmarinholab-solver-osqp)
-tools/version.sh         compute the rolling version (YY.MM.NN)
+tools/version.sh         compute the rolling version (YY.MM.NNNN)
 tools/bump-changelog.sh  bring debian/changelog in line with the rolling version
 docker/build-deb.sh      build the .deb (optionally + test it) in an Ubuntu noble container
 docker/deb.Dockerfile    Dockerfile for the .deb build
@@ -213,7 +213,7 @@ The version of the Python wheel is computed from git by
 that of the last tag, so add a tag `YY.MM.0` when a new month starts. A copy
 without git builds as `0.0.1`.
 
-The C++/Debian version is a rolling `YY.MM.NN` computed at configure time by
+The C++/Debian version is a rolling `YY.MM.NNNN` computed at configure time by
 `cmake/GetVersion.cmake` (from `tools/version.sh`; it falls back to a
 hardcoded version when `tools/` isn't present). `tools/bump-changelog.sh`
 keeps `debian/changelog` in line with it before `dpkg-buildpackage`.
